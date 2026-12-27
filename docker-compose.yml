@@ -1,0 +1,7 @@
+services:
+  kiosk:
+    build: .
+    container_name: jadwal-shalat-kiosk
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
