@@ -24,6 +24,7 @@ const VALID_BG_THEMES = [
 ];
 
 const ADHAN_SOURCES = {
+  custom: "assets/adzan-custom.mp3",
   makkah: "https://www.islamcan.com/audio/adhan/azan2.mp3",
   madinah: "https://www.islamcan.com/audio/adhan/azan20.mp3",
   aqsa: "https://www.islamcan.com/audio/adhan/azan15.mp3",
@@ -99,7 +100,7 @@ let state = {
   longitude: getStoredFloat("lng", DEFAULT_LNG),
   locationName: localStorage.getItem("locationName") || DEFAULT_LOC,
   method: getStoredInt("method", DEFAULT_METHOD),
-  selectedAdhan: localStorage.getItem("selectedAdhan") || "makkah",
+  selectedAdhan: localStorage.getItem("selectedAdhan") || "custom",
   volume: getStoredFloat("volume", 0.8),
   bgTheme: localStorage.getItem("bgTheme") || DEFAULT_BG_THEME,
   timings: null,
@@ -207,6 +208,16 @@ function init() {
 
   // Apply modern background theme
   applyBackgroundTheme(state.bgTheme);
+
+  // Switch once to the new local custom adhan MP3 as default
+  if (localStorage.getItem("adhanAudioVersion") !== "custom_v1") {
+    state.selectedAdhan = "custom";
+    localStorage.setItem("selectedAdhan", "custom");
+    localStorage.setItem("adhanAudioVersion", "custom_v1");
+  }
+  if (!ADHAN_SOURCES[state.selectedAdhan]) {
+    state.selectedAdhan = "custom";
+  }
 
   // Sync settings UI
   adhanSelect.value = state.selectedAdhan;
